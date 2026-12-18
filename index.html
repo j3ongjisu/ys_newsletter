@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>양산마을 소식지 2026년 1호</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #eceef1;
+  color: #1f2328;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 52px;
+  padding: 0 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #d8dde3;
+}
+.brand {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1f2328;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brand-sub {
+  font-weight: 400;
+  color: #57606a;
+  margin-left: 6px;
+  font-size: 13px;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid #cfd6de;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1f2328;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+  flex-shrink: 0;
+}
+.btn:hover:not(:disabled) {
+  background: #f3f5f7;
+  border-color: #aeb8c4;
+}
+.btn:active:not(:disabled) {
+  background: #e7ebf0;
+}
+.btn:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.btn:focus-visible,
+.page-select:focus-visible,
+.side-nav:focus-visible {
+  outline: 2px solid #0969da;
+  outline-offset: 2px;
+}
+.btn-zoom {
+  color: #364152;
+  font-weight: 500;
+}
+.btn-zoom.active,
+.btn-zoom.active:hover:not(:disabled) {
+  background: #1f2328;
+  border-color: #1f2328;
+  color: #ffffff;
+}
+.page-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  height: 34px;
+  padding: 0 28px 0 12px;
+  border: 1px solid #cfd6de;
+  border-radius: 6px;
+  background-color: #f8f9fa;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.25L6 7.75L9.5 4.25' stroke='%231f2328' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  background-size: 12px 12px;
+  color: #1f2328;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  cursor: pointer;
+}
+.stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px 78px 32px;
+}
+.page-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.page-img {
+  display: block;
+  width: min(1040px, 100%);
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
+  border-radius: 2px;
+}
+body.fit-screen .stage {
+  align-items: center;
+  padding-bottom: 20px;
+}
+body.fit-screen .page-img {
+  width: auto;
+  max-width: min(100%, 860px);
+  max-height: calc(100vh - 90px);
+  max-height: calc(100dvh - 90px);
+}
+.side-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 44px;
+  height: 64px;
+  border: 1px solid rgba(31, 35, 40, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1f2328;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+.side-nav svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+.side-nav:hover:not(:disabled) {
+  background: #ffffff;
+  border-color: #9aa5b1;
+}
+.side-nav:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.side-prev { left: 20px; }
+.side-next { right: 20px; }
+.error-msg,
+.noscript-msg {
+  padding: 20px 18px;
+  text-align: center;
+  color: #57606a;
+  font-size: 14px;
+  background: #ffffff;
+  border: 1px solid #d8dde3;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+.error-msg {
+  display: none;
+}
+@media (max-width: 768px) {
+  .topbar {
+    height: 48px;
+    padding: 0 10px;
+  }
+  .brand { font-size: 14px; }
+  .brand-sub { display: none; }
+  .btn { height: 32px; padding: 0 9px; font-size: 12px; gap: 3px; }
+  .btn svg { width: 13px; height: 13px; }
+  .btn-zoom { display: none; }
+  .page-select { height: 32px; font-size: 12px; padding: 0 24px 0 9px; background-position: right 7px center; }
+  .stage { padding: 8px 6px 20px; align-items: flex-start; }
+  .page-img {
+    max-width: 100%;
+    max-height: none;
+    width: 100%;
+    height: auto;
+  }
+  .side-nav { display: none; }
+}
+@media print {
+  .topbar, .side-nav { display: none !important; }
+  body { background: #ffffff; }
+  .stage { padding: 0; }
+  .page-img { max-width: 100%; max-height: 100vh; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <h1 class="brand">양산마을 소식지<span class="brand-sub">2026년 1호</span></h1>
+  <nav class="controls" aria-label="페이지 이동">
+    <button type="button" class="btn" id="prevBtn" aria-label="이전 페이지" disabled><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span>이전</span></button>
+    <select class="page-select" id="pageSelect" aria-label="페이지 선택">
+      <option value="1" selected>1 / 16</option>
+      <option value="2">2 / 16</option>
+      <option value="3">3 / 16</option>
+      <option value="4">4 / 16</option>
+      <option value="5">5 / 16</option>
+      <option value="6">6 / 16</option>
+      <option value="7">7 / 16</option>
+      <option value="8">8 / 16</option>
+      <option value="9">9 / 16</option>
+      <option value="10">10 / 16</option>
+      <option value="11">11 / 16</option>
+      <option value="12">12 / 16</option>
+      <option value="13">13 / 16</option>
+      <option value="14">14 / 16</option>
+      <option value="15">15 / 16</option>
+      <option value="16">16 / 16</option>
+    </select>
+    <button type="button" class="btn" id="nextBtn" aria-label="다음 페이지"><span>다음</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="btn btn-zoom" id="zoomBtn" aria-pressed="false">화면맞춤</button>
+  </nav>
+</header>
+
+<main class="stage" id="stage">
+  <button type="button" class="side-nav side-prev" id="sidePrev" aria-label="이전 페이지" disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5L8 12L14.5 18.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="page-wrap">
+    <img id="pageImg" class="page-img" src="./pages/01.jpg" width="1600" height="2273" alt="양산마을 소식지 1쪽" fetchpriority="high">
+    <div id="errorMsg" class="error-msg" role="alert">이미지를 불러올 수 없습니다. pages 폴더가 index.html과 같은 위치에 있는지 확인해 주세요.</div>
+    <noscript><p class="noscript-msg">페이지를 넘겨 보려면 브라우저에서 JavaScript를 활성화해 주세요.</p></noscript>
+  </div>
+  <button type="button" class="side-nav side-next" id="sideNext" aria-label="다음 페이지"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 5.5L16 12L9.5 18.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</main>
+
+<script>
+(function () {
+  var TOTAL_PAGES = 16;
+  var current = 1;
+
+  var img = document.getElementById("pageImg");
+  var errorMsg = document.getElementById("errorMsg");
+  var prevBtn = document.getElementById("prevBtn");
+  var nextBtn = document.getElementById("nextBtn");
+  var sidePrev = document.getElementById("sidePrev");
+  var sideNext = document.getElementById("sideNext");
+  var pageSelect = document.getElementById("pageSelect");
+  var zoomBtn = document.getElementById("zoomBtn");
+  var stage = document.getElementById("stage");
+
+  var preloaded = {};
+
+  function pad2(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function pageSrc(n) {
+    return "./pages/" + pad2(n) + ".jpg";
+  }
+
+  function preload(n) {
+    if (n < 1 || n > TOTAL_PAGES || preloaded[n]) return;
+    preloaded[n] = true;
+    var im = new Image();
+    im.src = pageSrc(n);
+  }
+
+  function parseHash() {
+    var m = (window.location.hash || "").match(/(\d+)/);
+    if (!m) return 1;
+    var n = parseInt(m[1], 10);
+    if (isNaN(n) || n < 1) return 1;
+    if (n > TOTAL_PAGES) return TOTAL_PAGES;
+    return n;
+  }
+
+  function updateHash(n) {
+    try {
+      var target = "#p=" + n;
+      if (window.location.hash !== target) {
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", target);
+        } else {
+          window.location.hash = target;
+        }
+      }
+    } catch (e) {}
+  }
+
+  function render(n, scrollTop) {
+    if (n < 1) n = 1;
+    if (n > TOTAL_PAGES) n = TOTAL_PAGES;
+    current = n;
+
+    errorMsg.style.display = "none";
+    img.style.display = "block";
+    img.src = pageSrc(n);
+    img.alt = "양산마을 소식지 " + n + "쪽";
+
+    pageSelect.value = String(n);
+
+    var isFirst = n <= 1;
+    var isLast = n >= TOTAL_PAGES;
+    prevBtn.disabled = isFirst;
+    sidePrev.disabled = isFirst;
+    nextBtn.disabled = isLast;
+    sideNext.disabled = isLast;
+
+    updateHash(n);
+    if (img.complete && img.naturalWidth > 0) {
+      preload(n + 1);
+      preload(n + 2);
+      preload(n - 1);
+    }
+
+    if (scrollTop) {
+      window.scrollTo(0, 0);
+    }
+  }
+
+  img.addEventListener("load", function () {
+    preload(current + 1);
+    preload(current + 2);
+    preload(current - 1);
+  });
+
+  img.addEventListener("error", function () {
+    img.style.display = "none";
+    errorMsg.style.display = "block";
+  });
+
+  function goPrev() {
+    if (current > 1) render(current - 1, true);
+  }
+
+  function goNext() {
+    if (current < TOTAL_PAGES) render(current + 1, true);
+  }
+
+  prevBtn.addEventListener("click", goPrev);
+  sidePrev.addEventListener("click", goPrev);
+  nextBtn.addEventListener("click", goNext);
+  sideNext.addEventListener("click", goNext);
+
+  pageSelect.addEventListener("change", function () {
+    render(parseInt(pageSelect.value, 10) || 1, true);
+    pageSelect.blur();
+  });
+
+  zoomBtn.addEventListener("click", function () {
+    var fit = document.body.classList.toggle("fit-screen");
+    zoomBtn.classList.toggle("active", fit);
+    zoomBtn.setAttribute("aria-pressed", String(fit));
+    zoomBtn.textContent = fit ? "크게보기" : "화면맞춤";
+    window.scrollTo(0, 0);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowLeft" || e.key === "PageUp") {
+      e.preventDefault();
+      goPrev();
+    } else if (e.key === "ArrowRight" || e.key === "PageDown") {
+      e.preventDefault();
+      goNext();
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      render(1, true);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      render(TOTAL_PAGES, true);
+    }
+  });
+
+  window.addEventListener("hashchange", function () {
+    var n = parseHash();
+    if (n !== current) render(n, true);
+  });
+
+  var touchStartX = 0;
+  var touchStartY = 0;
+  var touchActive = false;
+
+  stage.addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 1) {
+      touchActive = false;
+      return;
+    }
+    if (window.visualViewport && window.visualViewport.scale > 1.05) {
+      touchActive = false;
+      return;
+    }
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    touchActive = true;
+  }, { passive: true });
+
+  stage.addEventListener("touchmove", function (e) {
+    if (e.touches.length !== 1) touchActive = false;
+  }, { passive: true });
+
+  stage.addEventListener("touchend", function (e) {
+    if (!touchActive || !e.changedTouches.length) return;
+    touchActive = false;
+    if (window.visualViewport && window.visualViewport.scale > 1.05) return;
+
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    var dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (dx < 0) goNext();
+      else goPrev();
+    }
+  }, { passive: true });
+
+  render(parseHash(), false);
+})();
+</script>
+</body>
+</html>
